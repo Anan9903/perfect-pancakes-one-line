@@ -1,3 +1,5 @@
+"""Generate the one-line pancake recipe entry."""
+
 from pathlib import Path
 
 
@@ -8,11 +10,12 @@ RECIPE = (
 )
 
 
-def main() -> None:
+def write_entry() -> Path:
     output_path = Path(__file__).resolve().parent / "output" / "entry.txt"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(RECIPE + "\n", encoding="utf-8")
+    output_path.write_text(f"{RECIPE}\n", encoding="utf-8")
+    return output_path
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
